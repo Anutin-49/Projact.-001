@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GreenBite POS</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f7f4;--card:#fff;--tx:#1c2b21;--mu:#68786d;--bd:#dfe8e0;--pr:#2f9e5b;--pr2:#e4f4ea;--dg:#d9483b;--wn:#e8a317;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121a15;--card:#1b2620;--tx:#e8f0ea;--mu:#93a698;--bd:#2c3a31;--pr:#4cc77f;--pr2:#223c2c}}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px Sarabun,Tahoma,sans-serif}
+button,input,select{font:inherit;color:inherit}
+input,select{width:100%;padding:9px 11px;border:1px solid var(--bd);border-radius:8px;background:var(--card)}
+button{cursor:pointer;border:0;border-radius:8px;padding:9px 14px}
+.b{background:var(--pr);color:#fff;font-weight:600}.b2{background:var(--pr2);color:var(--pr);font-weight:600}.bd{background:#fbe5e2;color:var(--dg)}
+.sm{padding:5px 10px;font-size:13px}
+#login{display:flex;min-height:100vh;align-items:center;justify-content:center;padding:16px}
+.lg{background:var(--card);padding:32px;border-radius:16px;width:100%;max-width:360px;border:1px solid var(--bd);text-align:center}
+.lg input{margin:6px 0}.lg h1{margin:4px 0;color:var(--pr)}.hint{color:var(--mu);font-size:13px}
+#app{display:none;height:100vh}#app.on{display:flex}
+aside{width:220px;background:var(--card);border-right:1px solid var(--bd);padding:16px 10px;display:flex;flex-direction:column;gap:4px;overflow:auto}
+aside .logo{font-size:20px;font-weight:700;color:var(--pr);padding:4px 10px 14px}
+aside button{background:none;text-align:left;padding:10px 12px;color:var(--tx)}
+aside button.a{background:var(--pr2);color:var(--pr);font-weight:700}
+main{flex:1;display:flex;flex-direction:column;min-width:0}
+header{display:flex;gap:12px;align-items:center;padding:12px 20px;background:var(--card);border-bottom:1px solid var(--bd)}
+header input{max-width:340px}.sp{flex:1}
+.user{display:flex;align-items:center;gap:10px;font-size:13px}.av{width:36px;height:36px;border-radius:50%;background:var(--pr);color:#fff;display:grid;place-items:center;font-weight:700}
+#c{padding:20px;overflow:auto;flex:1}
+h2{margin:0 0 16px}.grid{display:grid;gap:14px}.g4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px}
+.st small{color:var(--mu)}.st b{display:block;font-size:24px;margin-top:4px}
+.chart{display:flex;align-items:flex-end;gap:10px;height:170px;padding-top:10px}
+.chart div{flex:1;text-align:center;font-size:12px;color:var(--mu);display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.chart i{display:block;background:var(--pr);border-radius:6px 6px 0 0;min-height:2px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{padding:10px;text-align:left;border-bottom:1px solid var(--bd)}th{color:var(--mu);font-weight:600;font-size:13px}
+.em{font-size:30px}.tag{padding:2px 9px;border-radius:99px;font-size:12px;background:var(--pr2);color:var(--pr)}.tag.w{background:#fdf1d4;color:#9a6b00}.tag.r{background:#fbe5e2;color:var(--dg)}
+.pos{display:grid;grid-template-columns:1fr 340px;gap:16px}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.pi{text-align:center;cursor:pointer;padding:12px}.pi:hover{border-color:var(--pr)}.pi .em{font-size:44px}.pi b{display:block}.pi small{color:var(--mu)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.chips button{background:var(--card);border:1px solid var(--bd)}.chips .a{background:var(--pr);color:#fff}
+.cart{position:sticky;top:0;align-self:start}.ci{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--bd)}
+.ci span:first-child{flex:1}.ci button{padding:2px 9px}
+.tot{display:flex;justify-content:space-between;margin:6px 0}.tot.big{font-size:20px;font-weight:700;color:var(--pr)}
+.ov{position:fixed;inset:0;background:#0008;display:grid;place-items:center;padding:16px;z-index:9}
+.md{background:var(--card);border-radius:16px;padding:22px;width:100%;max-width:400px;max-height:90vh;overflow:auto}
+.md label{display:block;margin:10px 0;font-size:13px;color:var(--mu)}.row{display:flex;gap:8px;margin-top:14px}.row>*{flex:1}
+.qr{display:grid;grid-template-columns:repeat(21,1fr);width:190px;margin:10px auto;border:8px solid #fff}.qr i{aspect-ratio:1;background:#fff}.qr i.k{background:#000}
+.rc{font-family:monospace;font-size:13px;white-space:pre-wrap}
+.bar{height:8px;background:var(--bd);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pr)}
+@media(max-width:800px){aside{width:64px}aside button{font-size:0}aside button:before{content:attr(data-i);font-size:20px}aside .logo{font-size:0}.pos{grid-template-columns:1fr}.user span{display:none}}
+</style></head><body>
+<div id="login"><div class="lg"><div style="font-size:52px">🥗</div><h1>GreenBite POS</h1><p class="hint">ระบบขายหน้าร้านอาหารเพื่อสุขภาพ</p>
+<input id="u" placeholder="ชื่อผู้ใช้" value="admin"><input id="p" type="password" placeholder="รหัสผ่าน" value="1234">
+<button class="b" style="width:100%;margin-top:8px" onclick="login()">เข้าสู่ระบบ</button>
+<p class="hint">ทดลอง: admin / manager / cashier รหัส 1234</p><p id="er" style="color:var(--dg)"></p></div></div>
+<div id="app"><aside id="nav"></aside><main>
+<header><input id="q" placeholder="🔍 ค้นหาสินค้า..." oninput="q=this.value;go()"><span class="sp"></span>
+<div class="user"><div class="av" id="av"></div><div><b id="un"></b><br><small id="ur" style="color:var(--mu)"></small></div><button class="b2 sm" onclick="logout()">ออก</button></div></header>
+<div id="c"></div></main></div><div id="m"></div>
+<script>
+const $=s=>document.querySelector(s),f=n=>'฿'+Math.round(n).toLocaleString('th-TH'),dk=d=>d.toISOString().slice(0,10);
+const CATS=['สลัด','น้ำผัก-ผลไม้','โปรตีน','ธัญพืช','ขนมสุขภาพ'];
+let P=[[1,'สลัดอกไก่ย่าง','🥗',0,89,45,24,10,'ผักสดออร์แกนิก อกไก่ย่าง 120 ก. 320 kcal'],[2,'สลัดอะโวคาโด','🥑',0,99,55,8,10,'อะโวคาโด ควินัวและไขมันดี'],[3,'สมูทตี้เบอร์รี่','🫐',1,75,32,30,12,'บลูเบอร์รี่ สตรอว์เบอร์รี่ โยเกิร์ตไม่หวาน'],[4,'น้ำส้มคั้นสด','🍊',1,55,24,40,15,'ไม่เติมน้ำตาล'],[5,'น้ำเขียวเคล','🥬',1,69,28,5,10,'เคล แอปเปิ้ล เซเลอรี่'],[6,'ข้าวกล้องไก่เทอริยากิ','🍱',2,109,58,18,8,'ข้าวกล้อง ไก่ ผักลวก'],[7,'แซลมอนย่าง','🐟',2,159,95,12,6,'แซลมอนนอร์เวย์ โอเมก้า 3'],[8,'อกไก่ซูวี','🍗',2,79,40,20,10,'โปรตีน 28 ก.'],[9,'โอ๊ตมีลโยเกิร์ต','🥣',3,65,26,22,10,'ข้าวโอ๊ต ผลไม้ ถั่ว'],[10,'ควินัวโบวล์','🍲',3,119,62,4,8,'ควินัว ผักย่าง ฮัมมัส'],[11,'กราโนลาบาร์','🍫',4,45,18,50,20,'ธัญพืชรวม น้ำผึ้ง'],[12,'ผลไม้อบแห้ง','🥭',4,59,25,35,15,'ไม่เติมน้ำตาล']].map(a=>({id:a[0],name:a[1],em:a[2],cat:CATS[a[3]],price:a[4],cost:a[5],stock:a[6],min:a[7],desc:a[8]}));
+let C=[{id:1,name:'คุณสมชาย ใจดี',phone:'081-234-5678',points:120},{id:2,name:'คุณนภา รักสุขภาพ',phone:'089-876-5432',points:340},{id:3,name:'คุณวิทย์ ฟิตเนส',phone:'086-111-2222',points:60}];
+let E=[{id:1,name:'อรทัย เจ้าของร้าน',user:'admin',role:'ผู้ดูแลระบบ',on:'ใช้งาน'},{id:2,name:'ธนากร ผู้จัดการ',user:'manager',role:'ผู้จัดการ',on:'ใช้งาน'},{id:3,name:'มาลี แคชเชียร์',user:'cashier',role:'พนักงานขาย',on:'ใช้งาน'}];
+let ST={name:'GreenBite Healthy Café',tax:7,foot:'ขอบคุณที่ใส่ใจสุขภาพ 💚',addr:'123 ถ.สุขุมวิท กรุงเทพฯ'},S=[],sid=1;
+const MENU={'ผู้ดูแลระบบ':['dash','sales','prod','inv','cust','emp','rep','set'],'ผู้จัดการ':['dash','sales','prod','inv','cust','rep'],'พนักงานขาย':['sales','cust']};
+const NM={dash:['📊','แดชบอร์ด'],sales:['🛒','ขายสินค้า'],prod:['🥦','จัดการสินค้า'],inv:['📦','สต็อก'],cust:['👥','สมาชิก'],emp:['🧑‍🍳','พนักงาน'],rep:['📈','รายงาน'],set:['⚙️','ตั้งค่า']};
+let U,V,q='',cat='ทั้งหมด',cart=[],cust=0;
+// ข้อมูลตัวอย่างยอดขาย 7 วัน
+(function(){let r=7;const R=n=>(r=(r*9301+49297)%233280)/233280*n|0;for(let d=6;d>=0;d--)for(let k=0;k<4+R(4);k++){const it=[0,1].map(()=>{const p=P[R(12)];return{id:p.id,name:p.name,price:p.price,cost:p.cost,qty:1+R(2)}});const sub=it.reduce((a,i)=>a+i.price*i.qty,0),dt=new Date(Date.now()-d*864e5);S.push({id:sid++,date:dk(dt),time:'1'+R(9)+':'+('0'+R(60)).slice(-2),items:it,sub,tax:sub*.07,total:sub*1.07,profit:it.reduce((a,i)=>a+(i.price-i.cost)*i.qty,0),m:['เงินสด','โอนเงิน','QR Code'][R(3)],c:R(4)})}})();
+function login(){const e=E.find(x=>x.user==$('#u').value&&x.on=='ใช้งาน');if(!e||$('#p').value!='1234'){$('#er').textContent='ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง';return}
+U=e;$('#login').style.display='none';$('#app').classList.add('on');$('#av').textContent=e.name[0];$('#un').textContent=e.name;$('#ur').textContent=e.role;V=MENU[e.role][0];go()}
+function logout(){$('#app').classList.remove('on');$('#login').style.display='flex';$('#er').textContent=''}
+function go(v){if(v){V=v;q='';$('#q').value=''}
+$('#nav').innerHTML='<div class="logo">🥗 GreenBite</div>'+MENU[U.role].map(k=>`<button data-i="${NM[k][0]}" class="${k==V?'a':''}" onclick="go('${k}')">${NM[k][0]} ${NM[k][1]}</button>`).join('');
+$('#c').innerHTML=R[V]()}
+const cl=()=>$('#m').innerHTML='';
+const today=()=>dk(new Date()),sum=(a,fn)=>a.reduce((s,x)=>s+fn(x),0);
+const days=n=>[...Array(n)].map((_,i)=>dk(new Date(Date.now()-(n-1-i)*864e5)));
+const low=()=>P.filter(p=>p.stock<=p.min);
+const fp=()=>P.filter(p=>(cat=='ทั้งหมด'||p.cat==cat||V!='sales')&&p.name.includes(q));
+function form(t,fs,cb){$('#m').innerHTML=`<div class="ov" onclick="if(event.target==this)cl()"><div class="md"><h3>${t}</h3>${fs.map((x,i)=>`<label>${x.l}${x.o?`<select id="f${i}">${x.o.map(o=>`<option ${o==x.v?'selected':''}>${o}</option>`).join('')}</select>`:`<input id="f${i}" type="${x.t||'text'}" value="${x.v??''}">`}</label>`).join('')}<div class="row"><button class="b2" onclick="cl()">ยกเลิก</button><button class="b" onclick="okf()">บันทึก</button></div></div></div>`;
+window.okf=()=>{cb(fs.map((x,i)=>x.t=='number'?+$('#f'+i).value:$('#f'+i).value));cl();go()}}
+const nid=a=>Math.max(0,...a.map(x=>x.id))+1;
+const R={
+dash(){const t=S.filter(s=>s.date==today()),d=days(7),v=d.map(k=>sum(S.filter(s=>s.date==k),s=>s.total)),mx=Math.max(...v,1);
+const top={};S.forEach(s=>s.items.forEach(i=>top[i.name]=(top[i.name]||0)+i.qty));const tp=Object.entries(top).sort((a,b)=>b[1]-a[1]).slice(0,5);
+return`<h2>แดชบอร์ด</h2><div class="grid g4">${[['💰 รายรับวันนี้',f(sum(t,s=>s.total))],['🧾 ออเดอร์วันนี้',t.length+' บิล'],['📈 กำไร 7 วัน',f(sum(S,s=>s.profit))],['🥦 สินค้าทั้งหมด',P.length+' รายการ'],['⚠️ สินค้าใกล้หมด',low().length+' รายการ']].map(x=>`<div class="card st"><small>${x[0]}</small><b>${x[1]}</b></div>`).join('')}</div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:14px"><div class="card"><b>ยอดขาย 7 วันล่าสุด</b><div class="chart">${v.map((x,i)=>`<div><small>${Math.round(x/100)/10}k</small><i style="height:${x/mx*100}%"></i>${d[i].slice(8)}</div>`).join('')}</div></div>
+<div class="card"><b>สินค้าขายดี</b>${tp.map(x=>`<p>${x[0]}<span style="float:right">${x[1]} ชิ้น</span></p><div class="bar"><i style="width:${x[1]/tp[0][1]*100}%"></i></div>`).join('')}</div></div>`},
+sales(){const cs=['ทั้งหมด',...CATS],sub=sum(cart,i=>i.price*i.qty),tx=sub*ST.tax/100;
+return`<h2>ขายสินค้า</h2><div class="pos"><div><div class="chips">${cs.map(c=>`<button class="${c==cat?'a':''}" onclick="cat='${c}';go()">${c}</button>`).join('')}</div>
+<div class="pg">${fp().map(p=>`<div class="card pi" onclick="add(${p.id})"><div class="em">${p.em}</div><b>${p.name}</b><small>${p.desc.slice(0,28)}</small><div style="color:var(--pr);font-weight:700">${f(p.price)}</div><small>เหลือ ${p.stock}</small></div>`).join('')||'ไม่พบสินค้า'}</div></div>
+<div class="card cart"><b>🛒 ตะกร้า</b><label style="display:block;margin:8px 0"><select onchange="cust=+this.value"><option value="0">ลูกค้าทั่วไป</option>${C.map(c=>`<option value="${c.id}" ${c.id==cust?'selected':''}>${c.name}</option>`).join('')}</select></label>
+${cart.map(i=>`<div class="ci"><span>${i.name}</span><button class="b2" onclick="qt(${i.id},-1)">−</button>${i.qty}<button class="b2" onclick="qt(${i.id},1)">+</button><b>${f(i.price*i.qty)}</b></div>`).join('')||'<p class="hint" style="color:var(--mu)">ยังไม่มีสินค้า</p>'}
+<div class="tot"><span>รวม</span>${f(sub)}</div><div class="tot"><span>ภาษี ${ST.tax}%</span>${f(tx)}</div><div class="tot big"><span>ยอดสุทธิ</span>${f(sub+tx)}</div>
+<div class="row"><button class="bd" onclick="cart=[];go()">ล้าง</button><button class="b" onclick="pay()" ${cart.length?'':'disabled'}>ชำระเงิน</button></div></div></div>`},
+prod(){return`<h2>จัดการสินค้า <button class="b" style="float:right" onclick="pf()">+ เพิ่มสินค้า</button></h2><div class="card tw"><table><tr><th></th><th>สินค้า</th><th>หมวด</th><th>ราคา</th><th>ต้นทุน</th><th>สต็อก</th><th></th></tr>${fp().map(p=>`<tr><td class="em">${p.em}</td><td><b>${p.name}</b><br><small style="color:var(--mu)">${p.desc}</small></td><td>${p.cat}</td><td>${f(p.price)}</td><td>${f(p.cost)}</td><td>${p.stock}</td><td><button class="b2 sm" onclick="pf(${p.id})">แก้ไข</button> <button class="bd sm" onclick="del('P',${p.id})">ลบ</button></td></tr>`).join('')}</table></div>`},
+inv(){return`<h2>จัดการสต็อก</h2>${low().length?`<div class="card" style="border-color:var(--wn);margin-bottom:14px">⚠️ สินค้าใกล้หมด: <b>${low().map(p=>p.name).join(', ')}</b></div>`:''}<div class="card tw"><table><tr><th>สินค้า</th><th>คงเหลือ</th><th>ขั้นต่ำ</th><th>สถานะ</th><th></th></tr>${fp().map(p=>`<tr><td>${p.em} ${p.name}</td><td>${p.stock}</td><td>${p.min}</td><td><span class="tag ${p.stock==0?'r':p.stock<=p.min?'w':''}">${p.stock==0?'หมด':p.stock<=p.min?'ใกล้หมด':'ปกติ'}</span></td><td><button class="b2 sm" onclick="rs(${p.id})">+ รับสินค้าเข้า</button></td></tr>`).join('')}</table></div>`},
+cust(){return`<h2>สมาชิก <button class="b" style="float:right" onclick="cf()">+ เพิ่มสมาชิก</button></h2><div class="card tw"><table><tr><th>ชื่อ</th><th>เบอร์โทร</th><th>แต้ม</th><th>ยอดซื้อรวม</th><th>ประวัติ</th><th></th></tr>${C.filter(c=>(c.name+c.phone).includes(q)).map(c=>{const h=S.filter(s=>s.c==c.id);return`<tr><td><b>${c.name}</b></td><td>${c.phone}</td><td>⭐ ${c.points}</td><td>${f(sum(h,s=>s.total))}</td><td>${h.length} ครั้ง <button class="b2 sm" onclick="hist(${c.id})">ดู</button></td><td><button class="b2 sm" onclick="cf(${c.id})">แก้ไข</button> <button class="bd sm" onclick="del('C',${c.id})">ลบ</button></td></tr>`}).join('')}</table></div>`},
+emp(){return`<h2>จัดการพนักงาน <button class="b" style="float:right" onclick="ef()">+ เพิ่มพนักงาน</button></h2><div class="card tw"><table><tr><th>ชื่อ</th><th>ชื่อผู้ใช้</th><th>สิทธิ์</th><th>สถานะ</th><th></th></tr>${E.map(e=>`<tr><td>${e.name}</td><td>${e.user}</td><td><span class="tag">${e.role}</span></td><td>${e.on}</td><td><button class="b2 sm" onclick="ef(${e.id})">แก้ไข</button> ${e.id!=U.id?`<button class="bd sm" onclick="del('E',${e.id})">ลบ</button>`:''}</td></tr>`).join('')}</table></div><p style="color:var(--mu)">สิทธิ์: ผู้ดูแลระบบ = ทุกเมนู · ผู้จัดการ = ไม่รวมพนักงาน/ตั้งค่า · พนักงานขาย = ขายและสมาชิก</p>`},
+rep(){const d=days(7).reverse(),m={};S.forEach(s=>m[s.m]=(m[s.m]||0)+s.total);
+return`<h2>รายงาน</h2><div class="grid g4"><div class="card st"><small>รายรับรวม</small><b>${f(sum(S,s=>s.total))}</b></div><div class="card st"><small>กำไรรวม</small><b>${f(sum(S,s=>s.profit))}</b></div><div class="card st"><small>ภาษีที่เก็บ</small><b>${f(sum(S,s=>s.tax))}</b></div><div class="card st"><small>จำนวนบิล</small><b>${S.length}</b></div></div>
+<div class="card tw" style="margin-top:14px"><b>สรุปรายวัน</b><table><tr><th>วันที่</th><th>บิล</th><th>รายรับ</th><th>กำไร</th></tr>${d.map(k=>{const a=S.filter(s=>s.date==k);return`<tr><td>${k}</td><td>${a.length}</td><td>${f(sum(a,s=>s.total))}</td><td>${f(sum(a,s=>s.profit))}</td></tr>`}).join('')}</table></div>
+<div class="card" style="margin-top:14px"><b>แยกตามช่องทางชำระเงิน</b>${Object.entries(m).map(x=>`<p>${x[0]}<span style="float:right">${f(x[1])}</span></p>`).join('')}</div>`},
+set(){return`<h2>ตั้งค่า</h2><div class="card" style="max-width:480px"><label>ชื่อร้าน<input id="s1" value="${ST.name}"></label><label>ที่อยู่<input id="s2" value="${ST.addr}"></label><label>ภาษี (%)<input id="s3" type="number" value="${ST.tax}"></label><label>ข้อความท้ายใบเสร็จ<input id="s4" value="${ST.foot}"></label><button class="b" onclick="ss()">บันทึกการตั้งค่า</button></div>`}};
+function ss(){ST={name:$('#s1').value,addr:$('#s2').value,tax:+$('#s3').value,foot:$('#s4').value};alert('บันทึกเรียบร้อย')}
+function add(id){const p=P.find(x=>x.id==id),i=cart.find(x=>x.id==id);if((i?i.qty:0)>=p.stock)return alert('สินค้าในสต็อกไม่พอ');i?i.qty++:cart.push({id,name:p.name,price:p.price,cost:p.cost,qty:1});go()}
+function qt(id,d){const i=cart.find(x=>x.id==id),p=P.find(x=>x.id==id);if(d>0&&i.qty>=p.stock)return;i.qty+=d;if(i.qty<1)cart=cart.filter(x=>x!=i);go()}
+function del(t,id){if(!confirm('ยืนยันการลบ?'))return;({P:()=>P=P.filter(x=>x.id!=id),C:()=>C=C.filter(x=>x.id!=id),E:()=>E=E.filter(x=>x.id!=id)})[t]();go()}
+function pf(id){const p=P.find(x=>x.id==id)||{em:'🥗',cat:CATS[0],price:0,cost:0,stock:0,min:10,desc:''};
+form(id?'แก้ไขสินค้า':'เพิ่มสินค้า',[{l:'ชื่อสินค้า',v:p.name},{l:'ไอคอน (อีโมจิ)',v:p.em},{l:'หมวดหมู่',o:CATS,v:p.cat},{l:'ราคาขาย',t:'number',v:p.price},{l:'ต้นทุน',t:'number',v:p.cost},{l:'สต็อก',t:'number',v:p.stock},{l:'จุดสั่งซื้อขั้นต่ำ',t:'number',v:p.min},{l:'รายละเอียด',v:p.desc}],
+v=>{const o={name:v[0],em:v[1],cat:v[2],price:v[3],cost:v[4],stock:v[5],min:v[6],desc:v[7]};id?Object.assign(p,o):P.push({id:nid(P),...o})})}
+function rs(id){const p=P.find(x=>x.id==id);form('รับสินค้าเข้า: '+p.name,[{l:'จำนวนที่รับเพิ่ม',t:'number',v:10}],v=>p.stock+=v[0])}
+function cf(id){const c=C.find(x=>x.id==id)||{name:'',phone:'',points:0};form(id?'แก้ไขสมาชิก':'เพิ่มสมาชิก',[{l:'ชื่อ',v:c.name},{l:'เบอร์โทร',v:c.phone},{l:'แต้มสะสม',t:'number',v:c.points}],v=>{const o={name:v[0],phone:v[1],points:v[2]};id?Object.assign(c,o):C.push({id:nid(C),...o})})}
+function ef(id){const e=E.find(x=>x.id==id)||{name:'',user:'',role:'พนักงานขาย',on:'ใช้งาน'};form(id?'แก้ไขพนักงาน':'เพิ่มพนักงาน',[{l:'ชื่อ-นามสกุล',v:e.name},{l:'ชื่อผู้ใช้ (รหัสผ่านเริ่มต้น 1234)',v:e.user},{l:'สิทธิ์การใช้งาน',o:Object.keys(MENU),v:e.role},{l:'สถานะ',o:['ใช้งาน','ปิดใช้งาน'],v:e.on}],v=>{const o={name:v[0],user:v[1],role:v[2],on:v[3]};id?Object.assign(e,o):E.push({id:nid(E),...o})})}
+function hist(id){const h=S.filter(s=>s.c==id).reverse();$('#m').innerHTML=`<div class="ov" onclick="if(event.target==this)cl()"><div class="md"><h3>ประวัติการซื้อ</h3>${h.map(s=>`<p><b>#${s.id}</b> ${s.date}<span style="float:right">${f(s.total)}</span><br><small style="color:var(--mu)">${s.items.map(i=>i.name+' ×'+i.qty).join(', ')}</small></p>`).join('')||'ยังไม่มีประวัติ'}<button class="b" style="width:100%" onclick="cl()">ปิด</button></div></div>`}
+let pm='เงินสด';
+function pay(m){if(m)pm=m;const sub=sum(cart,i=>i.price*i.qty),tot=sub*(1+ST.tax/100);
+let body='';if(pm=='เงินสด')body=`<label>รับเงินมา (บาท)<input id="rc" type="number" value="${Math.ceil(tot)}" oninput="ch(${tot})"></label><div class="tot big"><span>เงินทอน</span><span id="chg">${f(Math.ceil(tot)-tot)}</span></div>`;
+else if(pm=='QR Code'){let r=11,g='';for(let i=0;i<441;i++){const x=i%21,y=i/21|0,fd=(x<7||x>13)&&(y<7||y>13)&&!(x>13&&y>13),fr=fd&&(x%14<1||x%14>5||y%14<1||y%14>5||(x%14>1&&x%14<5&&y%14>1&&y%14<5));r=(r*9301+49297)%233280;g+=`<i class="${fd?(fr?'k':''):(r%2?'k':'')}"></i>`}body=`<div class="qr">${g}</div><p class="hint" style="text-align:center;color:var(--mu)">สแกนชำระ PromptPay ${f(tot)}</p>`}
+else body=`<p style="text-align:center">🏦 โอนเข้าบัญชี<br><b>ธ.กสิกรไทย 123-4-56789-0</b><br>${ST.name}<br>ยอด <b>${f(tot)}</b></p>`;
+$('#m').innerHTML=`<div class="ov"><div class="md"><h3>ชำระเงิน ${f(tot)}</h3><div class="row">${['เงินสด','โอนเงิน','QR Code'].map(x=>`<button class="${x==pm?'b':'b2'}" onclick="pay('${x}')">${x}</button>`).join('')}</div>${body}<div class="row"><button class="b2" onclick="cl()">ยกเลิก</button><button class="b" onclick="done()">ยืนยันชำระเงิน</button></div></div></div>`}
+function ch(t){$('#chg').textContent=f(Math.max(0,$('#rc').value-t))}
+function done(){const sub=sum(cart,i=>i.price*i.qty),tax=sub*ST.tax/100,s={id:sid++,date:today(),time:new Date().toTimeString().slice(0,5),items:cart.map(i=>({...i})),sub,tax,total:sub+tax,profit:sum(cart,i=>(i.price-i.cost)*i.qty),m:pm,c:cust};
+if(pm=='เงินสด'&&+$('#rc').value<s.total)return alert('รับเงินไม่พอ');
+cart.forEach(i=>{const p=P.find(x=>x.id==i.id);p.stock-=i.qty});const c=C.find(x=>x.id==cust);if(c)c.points+=Math.floor(s.total/10);S.push(s);cart=[];
+$('#m').innerHTML=`<div class="ov"><div class="md"><div class="rc" id="rcp">${ST.name}\n${ST.addr}\n--------------------------\nบิล #${s.id}  ${s.date} ${s.time}\nพนักงาน: ${U.name}\n${c?'สมาชิก: '+c.name+'\n':''}--------------------------\n${s.items.map(i=>`${i.name} ×${i.qty}`.padEnd(22)+f(i.price*i.qty)).join('\n')}\n--------------------------\nรวม ${f(s.sub)}\nภาษี ${ST.tax}% ${f(s.tax)}\nสุทธิ ${f(s.total)}\nชำระโดย: ${s.m}\n\n${ST.foot}</div><div class="row"><button class="b2" onclick="print()">🖨️ พิมพ์</button><button class="b" onclick="cl();go()">เสร็จสิ้น</button></div></div></div>`}
+</script></body></html>
